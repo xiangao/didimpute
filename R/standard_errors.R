@@ -17,11 +17,9 @@ NULL
 #' @return integer absorbed degrees of freedom
 #' @keywords internal
 .compute_df_a <- function(dt, fe, cluster) {
-  # For each FE f, check if f is nested within cluster (each cluster contains
-  # only one value of f, i.e., within-cluster variance of f is 0).
+  # A fixed effect is nested if each level belongs to one cluster.
   is_nested <- vapply(fe, function(f) {
-    # A FE is nested within cluster if every cluster has exactly 1 unique level
-    tab <- dt[, data.table::uniqueN(get(f)), by = cluster]
+    tab <- dt[, data.table::uniqueN(get(cluster)), by = f]
     all(tab$V1 == 1L)
   }, logical(1L))
 
@@ -218,7 +216,7 @@ compute_pretrends <- function(dt, y, fe, cluster, controls, pretrends, aw) {
   M    <- do.call(cbind, list_pre_weps)
   # Attach cluster IDs as rownames for cross-component alignment in did_impute().
   # Derive ordered cluster IDs from the untreated subsample.
-  cl_ids_pre <- sort(unique(as.character(contr[[cluster]])))
+  cl_ids_pre <- as.character(sums_dt[[cluster]])
   rownames(M) <- cl_ids_pre
   V    <- t(M) %*% M
   ses  <- stats::setNames(sqrt(diag(V)), paste0("pre", seq_len(pretrends)))
@@ -312,7 +310,7 @@ compute_controls_se <- function(dt, controls, fe, cluster, aw, df_a, beta) {
   M <- do.call(cbind, list_ctrl_weps)
   # Attach cluster IDs as rownames for cross-component alignment in did_impute().
   # Derive ordered cluster IDs from the untreated subsample.
-  cl_ids_ctrl <- sort(unique(as.character(contr[[cluster]])))
+  cl_ids_ctrl <- as.character(sums_dt[[cluster]])
   rownames(M) <- cl_ids_ctrl
   V_cont <- t(M) %*% M
   se_cont <- sqrt(diag(V_cont))
