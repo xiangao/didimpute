@@ -1,6 +1,6 @@
 # didimpute
 
-An R port of Georgii Marinichev's Python [`did_imputation`](https://github.com/Gmarinichev/did_imputation) package, implementing the imputation estimator of Borusyak, Jaravel and Spiess (2024, *Review of Economic Studies*) for staggered difference-in-differences designs. (A separate, independent R implementation is also available as [`didimputation`](https://github.com/kylebutts/didimputation) by Kyle Butts.)
+I ported Georgii Marinichev’s Python package [`did_imputation`](https://github.com/Gmarinichev/did_imputation) to R. I use it for staggered DiD when I want to impute the untreated outcomes as in Borusyak, Jaravel and Spiess (2024, *Review of Economic Studies*). Kyle Butts wrote an independent R implementation, [`didimputation`](https://github.com/kylebutts/didimputation).
 
 Full documentation: <https://xiangao.github.io/didimpute>
 
@@ -13,7 +13,9 @@ remotes::install_github("xiangao/didimpute")
 
 ## Quick start
 
-The example below constructs a minimal synthetic staggered panel and estimates event-study effects at horizons 0, 1, and 2, with two pre-trend placebo coefficients.
+Suppose units start treatment in different years. Let’s make up a small panel and estimate
+the effects in the year of adoption and one and two years later. We have horizons 0, 1 and
+2. We’ll also estimate two placebo coefficients before adoption to check for pre-trends.
 
 ```r
 library(didimpute)

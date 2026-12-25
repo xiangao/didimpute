@@ -86,11 +86,13 @@ NULL
 
 #' Compute cluster-robust standard errors for pretrend coefficients
 #'
-#' Faithful port of Python pretrends block (did_imputation.py lines 477-566,
-#' 700-704).  Operates on the untreated subsample after dropping singleton FE
-#' levels.  For each h=1..pretrends: residualise pretrendvar_h on FE (and other
-#' pretrend/control vars); WLS to get preresid; form per-observation preweight;
-#' normalise; cluster-sum preweight * preresid * sqrt(dof_adj).  Sandwich V = M'M.
+#' How do we get the pre-trend standard errors? I followed did_imputation.py,
+#' lines 477-566 and 700-704. We take just the untreated observations and drop
+#' singletons for the fixed effects. For each h from 1 to pretrends we partial
+#' the fixed effects, other leads and controls out of pretrendvar_h. We get
+#' preresid by WLS. We calculate preweight for each observation and normalize.
+#' We sum preweight * preresid * sqrt(dof_adj) within each cluster. Stacking the
+#' sums in M we get V = M'M.
 #'
 #' @param dt data.table (all rows, including treated — untreated filter applied
 #'   inside)

@@ -146,8 +146,9 @@ the pre-trend coefficients.  \code{NULL} when \code{pretrends = 0} or
 \item{\code{controls_std_errors}}{Named list of cluster-robust SEs for
 the control coefficients.  \code{NULL} when \code{controls} is empty
 or \code{nose = TRUE}.}
-\item{\code{n_obs}}{Total observation count entering the estimand
-computation (untreated rows plus treated rows with non-zero weight).}
+\item{\code{n_obs}}{Say we have 100 untreated and 50 treated observations
+and give 10 of the treated ones zero weight. We report 140 here. We count
+all the untreated observations and the treated ones with nonzero weight.}
 \item{\code{V}}{A square covariance matrix of dimension \eqn{K \times K},
 where \eqn{K} is the total number of reported estimands (effects, then
 pre-trends, then controls, in that order).  Row and column names match

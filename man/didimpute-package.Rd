@@ -6,7 +6,7 @@
 \alias{didimpute-package}
 \title{didimpute: Difference-in-Differences Imputation Estimator (Borusyak, Jaravel & Spiess)}
 \description{
-A faithful R port of the Python did_imputation package implementing the imputation estimator of Borusyak, Jaravel and Spiess (2024) for staggered difference-in-differences, with event-study aggregation and plotting.
+I ported did_imputation from Python to R. For staggered DiD I use the imputation estimator of Borusyak, Jaravel and Spiess (2024). We can average the effects by event time and plot the result.
 }
 \seealso{
 Useful links:
